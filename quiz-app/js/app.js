@@ -1,0 +1,533 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // Check if questions are loaded
+    if (typeof quizQuestions === 'undefined' || quizQuestions.length === 0) {
+        document.getElementById('question-text').innerText = "Lỗi: Không tìm thấy dữ liệu câu hỏi.";
+        return;
+    }
+
+    // State
+    let selectedPart = '1-A'; // Default part
+    let activeQuestions = getQuestionsByPart(selectedPart);
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let isReviewMode = false;
+
+    // DOM Elements
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    
+    const startBtn = document.getElementById('start-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const resetQBtn = document.getElementById('reset-q-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const homeBtn = document.getElementById('home-btn');
+    const reviewBtn = document.getElementById('review-btn');
+    
+    const partCards = document.querySelectorAll('.part-card');
+    const activePartBadge = document.getElementById('active-part-badge');
+    const signContainer = document.getElementById('sign-container');
+    const optionsContainer = document.getElementById('options-container');
+    const writingContainer = document.getElementById('writing-container');
+    
+    const questionText = document.getElementById('question-text');
+    const currentQNum = document.getElementById('current-q-num');
+    const totalQNum = document.getElementById('total-q-num');
+    const currentScoreDisplay = document.getElementById('current-score');
+    const progressBar = document.getElementById('progress-bar');
+    
+    // Quick Select & Question Grid Modal Elements
+    const quickQSelect = document.getElementById('quick-q-select');
+    const openQGridBtn = document.getElementById('open-q-grid-btn');
+    const closeQGridBtn = document.getElementById('close-q-grid-btn');
+    const questionGridModal = document.getElementById('question-grid-modal');
+    const questionGrid = document.getElementById('question-grid');
+    const jumpQInput = document.getElementById('jump-q-input');
+    const jumpQBtn = document.getElementById('jump-q-btn');
+
+    // Writing Elements
+    const originalSentenceText = document.getElementById('original-sentence-text');
+    const keywordBadge = document.getElementById('keyword-badge');
+    const prefixText = document.getElementById('prefix-text');
+    const suffixText = document.getElementById('suffix-text');
+    const writingInput = document.getElementById('writing-input');
+    const checkWritingBtn = document.getElementById('check-writing-btn');
+    const revealWritingBtn = document.getElementById('reveal-writing-btn');
+    const writingFeedback = document.getElementById('writing-feedback');
+    
+    const finalScoreDisplay = document.getElementById('final-score');
+    const finalTotalDisplay = document.getElementById('final-total');
+    const resultMessage = document.getElementById('result-message');
+
+    // Part Selection Logic
+    partCards.forEach(card => {
+        card.addEventListener('click', () => {
+            partCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            selectedPart = card.dataset.part;
+        });
+    });
+
+    // Event Listeners
+    startBtn.addEventListener('click', startQuiz);
+    prevBtn.addEventListener('click', showPrevQuestion);
+    nextBtn.addEventListener('click', showNextQuestion);
+    if (resetQBtn) resetQBtn.addEventListener('click', resetCurrentQuestion);
+    submitBtn.addEventListener('click', showResults);
+    restartBtn.addEventListener('click', restartQuiz);
+    if (homeBtn) homeBtn.addEventListener('click', goHome);
+    reviewBtn.addEventListener('click', enterReviewMode);
+
+    // Clickable Logo -> Home Navigation
+    const clickableLogos = document.querySelectorAll('.clickable-logo');
+    clickableLogos.forEach(logo => {
+        logo.addEventListener('click', goHome);
+    });
+
+    quickQSelect.addEventListener('change', (e) => {
+        const targetIndex = parseInt(e.target.value, 10);
+        if (!isNaN(targetIndex) && targetIndex >= 0 && targetIndex < activeQuestions.length) {
+            loadQuestion(targetIndex);
+        }
+    });
+
+    openQGridBtn.addEventListener('click', openQuestionGridModal);
+    closeQGridBtn.addEventListener('click', closeQuestionGridModal);
+    questionGridModal.addEventListener('click', (e) => {
+        if (e.target === questionGridModal) {
+            closeQuestionGridModal();
+        }
+    });
+
+    jumpQBtn.addEventListener('click', handleJumpInput);
+    jumpQInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            handleJumpInput();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !questionGridModal.classList.contains('hidden')) {
+            closeQuestionGridModal();
+        }
+    });
+
+    checkWritingBtn.addEventListener('click', checkWritingAnswer);
+    revealWritingBtn.addEventListener('click', revealWritingAnswer);
+    writingInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            checkWritingAnswer();
+        }
+    });
+
+    // Functions
+    function getQuestionsByPart(part) {
+        if (part === '1-A') {
+            return typeof quizQuestionsPartA !== 'undefined' ? quizQuestionsPartA : quizQuestions.filter(q => q.part === '1-A');
+        } else if (part === '1-B') {
+            return typeof quizQuestionsPartB !== 'undefined' ? quizQuestionsPartB : quizQuestions.filter(q => q.part === '1-B');
+        } else if (part === '1-ALL') {
+            const pA = typeof quizQuestionsPartA !== 'undefined' ? quizQuestionsPartA : [];
+            const pB = typeof quizQuestionsPartB !== 'undefined' ? quizQuestionsPartB : [];
+            return [...pA, ...pB];
+        } else if (part === '2-WRITING') {
+            return typeof quizQuestionsWriting !== 'undefined' ? quizQuestionsWriting : quizQuestions.filter(q => q.part === 'WRITING');
+        } else {
+            return quizQuestions;
+        }
+    }
+
+    function switchScreen(screenToHide, screenToShow) {
+        screenToHide.classList.remove('active');
+        screenToShow.classList.add('active');
+    }
+
+    function startQuiz() {
+        activeQuestions = getQuestionsByPart(selectedPart);
+        currentQuestionIndex = 0;
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        isReviewMode = false;
+
+        totalQNum.textContent = activeQuestions.length;
+        finalTotalDisplay.textContent = activeQuestions.length;
+
+        // Update Part badge in quiz header
+        if (selectedPart === '1-A') {
+            activePartBadge.textContent = 'Phần 1-A. Incomplete';
+        } else if (selectedPart === '1-B') {
+            activePartBadge.textContent = 'Phần 1-B. Signs';
+        } else if (selectedPart === '1-ALL') {
+            activePartBadge.textContent = 'Toàn bộ Phần 1';
+        } else if (selectedPart === '2-WRITING') {
+            activePartBadge.textContent = 'Phần 2. Writing';
+        } else {
+            activePartBadge.textContent = 'Tất cả phần';
+        }
+
+        populateQuickSelectOptions();
+        switchScreen(startScreen, quizScreen);
+        loadQuestion(0);
+    }
+
+    function populateQuickSelectOptions() {
+        quickQSelect.innerHTML = '';
+        activeQuestions.forEach((q, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            option.textContent = `Câu ${index + 1} (Mã #${q.id})`;
+            quickQSelect.appendChild(option);
+        });
+    }
+
+    function loadQuestion(index) {
+        currentQuestionIndex = index;
+        const q = activeQuestions[index];
+        
+        // Update header & quick select
+        currentQNum.textContent = index + 1;
+        quickQSelect.value = index;
+        updateProgressBar();
+        updateScore();
+
+        // Check question type: Multiple Choice vs Writing
+        if (q.part === 'WRITING') {
+            // Render Writing question UI
+            signContainer.classList.add('hidden');
+            optionsContainer.classList.add('hidden');
+            writingContainer.classList.remove('hidden');
+
+            questionText.innerHTML = `Câu ${q.id}: Viết lại câu giữ nguyên nghĩa với từ gợi ý.`;
+            originalSentenceText.textContent = q.original;
+            keywordBadge.textContent = `TỪ GỢI Ý: (${q.keyword.toUpperCase()})`;
+            prefixText.textContent = q.prefix;
+            suffixText.textContent = q.suffix;
+
+            writingInput.value = userAnswers[index] ? (userAnswers[index].typed || '') : '';
+            writingFeedback.className = 'writing-feedback hidden';
+            writingFeedback.innerHTML = '';
+
+            if (userAnswers[index]) {
+                if (userAnswers[index].isCorrect) {
+                    writingFeedback.className = 'writing-feedback success';
+                    writingFeedback.innerHTML = `✓ Chính xác! Đáp án mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+                } else {
+                    writingFeedback.className = 'writing-feedback error';
+                    writingFeedback.innerHTML = `✗ Đáp án mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+                }
+            }
+        } else {
+            // Render Multiple Choice question UI
+            writingContainer.classList.add('hidden');
+            optionsContainer.classList.remove('hidden');
+
+            // Handle Sign image & fallback text sign display
+            if (q.image || q.sign) {
+                signContainer.classList.remove('hidden');
+                let contentHtml = '';
+                
+                if (q.image) {
+                    contentHtml += `<img src="${q.image}" alt="Biển báo câu ${q.id}" class="sign-image" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />`;
+                }
+                
+                if (q.sign) {
+                    const styleClass = q.signStyle || 'notice';
+                    const hideStyle = q.image ? 'style="display:none;"' : '';
+                    contentHtml += `
+                        <div class="sign-board ${styleClass}" ${hideStyle}>
+                            <div>${q.sign.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    `;
+                }
+                
+                signContainer.innerHTML = contentHtml;
+            } else {
+                signContainer.classList.add('hidden');
+                signContainer.innerHTML = '';
+            }
+            
+            // Update question text
+            questionText.innerHTML = `Câu ${q.id}: ${q.question}`;
+            
+            // Render options
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((optionText, i) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                
+                // Check if already answered in normal mode
+                if (!isReviewMode && userAnswers[index] !== null) {
+                    if (i === q.correct) {
+                        optDiv.classList.add('correct');
+                    } else if (userAnswers[index] === i) {
+                        optDiv.classList.add('incorrect');
+                    }
+                }
+
+                // If in review mode, show correct/incorrect
+                if (isReviewMode) {
+                    if (i === q.correct) {
+                        optDiv.classList.add('correct');
+                    } else if (userAnswers[index] === i && i !== q.correct) {
+                        optDiv.classList.add('incorrect');
+                    }
+                } else if (userAnswers[index] === null) {
+                    optDiv.addEventListener('click', () => selectOption(i));
+                }
+                
+                optDiv.innerHTML = `
+                    <div class="option-letter">${letters[i]}</div>
+                    <div class="option-text">${optionText}</div>
+                `;
+                optionsContainer.appendChild(optDiv);
+            });
+        }
+
+        // Update buttons
+        prevBtn.disabled = index === 0;
+        
+        if (index === activeQuestions.length - 1) {
+            nextBtn.classList.add('hidden');
+            if (!isReviewMode) {
+                submitBtn.classList.remove('hidden');
+            }
+        } else {
+            nextBtn.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+        }
+
+        // Refresh grid modal if open
+        if (!questionGridModal.classList.contains('hidden')) {
+            renderQuestionGrid();
+        }
+    }
+
+    function openQuestionGridModal() {
+        renderQuestionGrid();
+        questionGridModal.classList.remove('hidden');
+        jumpQInput.focus();
+    }
+
+    function closeQuestionGridModal() {
+        questionGridModal.classList.add('hidden');
+    }
+
+    function renderQuestionGrid() {
+        questionGrid.innerHTML = '';
+        activeQuestions.forEach((q, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'q-grid-btn';
+            
+            if (i === currentQuestionIndex) {
+                btn.classList.add('current');
+            }
+
+            if (userAnswers[i] !== null) {
+                if (q.part === 'WRITING') {
+                    if (userAnswers[i].isCorrect) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('incorrect');
+                    }
+                } else {
+                    if (userAnswers[i] === q.correct) {
+                        btn.classList.add('correct');
+                    } else {
+                        btn.classList.add('incorrect');
+                    }
+                }
+            }
+
+            btn.innerHTML = `
+                <span class="q-num">${i + 1}</span>
+                <span class="q-subid">#${q.id}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+                loadQuestion(i);
+                closeQuestionGridModal();
+            });
+
+            questionGrid.appendChild(btn);
+        });
+    }
+
+    function handleJumpInput() {
+        const valStr = jumpQInput.value.trim();
+        if (!valStr) return;
+
+        const val = parseInt(valStr, 10);
+        if (isNaN(val)) return;
+
+        let targetIndex = -1;
+
+        // 1. Check if user entered an ordinal index (1 to activeQuestions.length)
+        if (val >= 1 && val <= activeQuestions.length) {
+            targetIndex = val - 1;
+        } else {
+            // 2. Search by Question ID (e.g. 105, 37, 68)
+            targetIndex = activeQuestions.findIndex(q => q.id === val);
+        }
+
+        if (targetIndex !== -1) {
+            loadQuestion(targetIndex);
+            closeQuestionGridModal();
+            jumpQInput.value = '';
+        } else {
+            alert(`Không tìm thấy câu hỏi ${val} trong phần làm bài hiện tại.`);
+        }
+    }
+
+    function normalizeText(text) {
+        return text.toLowerCase().trim().replace(/\s+/g, ' ').replace(/['’]/g, "'");
+    }
+
+    function checkWritingAnswer() {
+        const q = activeQuestions[currentQuestionIndex];
+        const userTyped = writingInput.value.trim();
+        if (!userTyped) return;
+
+        const normalizedTyped = normalizeText(userTyped);
+        const validAnswers = q.acceptableAnswers.map(a => normalizeText(a));
+
+        const isCorrect = validAnswers.includes(normalizedTyped);
+        userAnswers[currentQuestionIndex] = {
+            typed: userTyped,
+            isCorrect: isCorrect
+        };
+
+        if (isCorrect) {
+            writingFeedback.className = 'writing-feedback success';
+            writingFeedback.innerHTML = `✓ Chính xác! Đáp án mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+        } else {
+            writingFeedback.className = 'writing-feedback error';
+            writingFeedback.innerHTML = `✗ Chưa đúng. Đáp án viết tay mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+        }
+
+        updateScore();
+    }
+
+    function revealWritingAnswer() {
+        const q = activeQuestions[currentQuestionIndex];
+        writingFeedback.className = 'writing-feedback success';
+        writingFeedback.innerHTML = `💡 Đáp án mẫu viết tay mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+    }
+
+    function selectOption(optionIndex) {
+        if (isReviewMode) return;
+        if (userAnswers[currentQuestionIndex] !== null) return;
+        
+        userAnswers[currentQuestionIndex] = optionIndex;
+        const q = activeQuestions[currentQuestionIndex];
+        
+        // Update UI
+        const options = optionsContainer.querySelectorAll('.option');
+        
+        if (optionIndex === q.correct) {
+            options[optionIndex].classList.add('correct');
+        } else {
+            options[optionIndex].classList.add('incorrect');
+            options[q.correct].classList.add('correct');
+        }
+        
+        updateScore();
+        
+        // Auto-advance after small delay if not the last question
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+            setTimeout(showNextQuestion, 1500);
+        } else {
+            submitBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+        }
+    }
+
+    function showPrevQuestion() {
+        if (currentQuestionIndex > 0) {
+            loadQuestion(currentQuestionIndex - 1);
+        }
+    }
+
+    function showNextQuestion() {
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+            loadQuestion(currentQuestionIndex + 1);
+        }
+    }
+
+    function calculateScore() {
+        let score = 0;
+        userAnswers.forEach((ans, index) => {
+            const q = activeQuestions[index];
+            if (q.part === 'WRITING') {
+                if (ans && ans.isCorrect) score++;
+            } else {
+                if (ans === q.correct) score++;
+            }
+        });
+        return score;
+    }
+
+    function updateScore() {
+        currentScoreDisplay.textContent = calculateScore();
+    }
+
+    function updateProgressBar() {
+        const progress = ((currentQuestionIndex + 1) / activeQuestions.length) * 100;
+        progressBar.style.width = `${progress}%`;
+    }
+
+    function showResults() {
+        const score = calculateScore();
+        finalScoreDisplay.textContent = score;
+        finalTotalDisplay.textContent = activeQuestions.length;
+        
+        const percent = score / activeQuestions.length;
+        if (percent >= 0.8) {
+            resultMessage.textContent = "Tuyệt vời! Bạn nắm bài rất vững.";
+        } else if (percent >= 0.5) {
+            resultMessage.textContent = "Khá tốt! Nhưng vẫn cần ôn tập thêm.";
+        } else {
+            resultMessage.textContent = "Bạn cần cố gắng nhiều hơn nữa.";
+        }
+        
+        switchScreen(quizScreen, resultScreen);
+    }
+
+    function restartQuiz() {
+        userAnswers.fill(null);
+        currentQuestionIndex = 0;
+        isReviewMode = false;
+        switchScreen(resultScreen, quizScreen);
+        loadQuestion(0);
+    }
+
+    function resetCurrentQuestion() {
+        if (!confirm('Bạn có chắc muốn làm lại tất cả câu hỏi? Toàn bộ câu trả lời sẽ bị xoá.')) return;
+        userAnswers.fill(null);
+        currentQuestionIndex = 0;
+        isReviewMode = false;
+        updateScore();
+        loadQuestion(0);
+        if (!questionGridModal.classList.contains('hidden')) {
+            renderQuestionGrid();
+        }
+    }
+
+    function goHome() {
+        switchScreen(resultScreen, startScreen);
+        switchScreen(quizScreen, startScreen);
+    }
+
+    function enterReviewMode() {
+        isReviewMode = true;
+        switchScreen(resultScreen, quizScreen);
+        loadQuestion(0);
+        
+        submitBtn.classList.add('hidden');
+        if (activeQuestions.length > 1) {
+            nextBtn.classList.remove('hidden');
+        }
+    }
+});
