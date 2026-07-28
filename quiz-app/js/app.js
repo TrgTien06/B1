@@ -142,19 +142,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    checkWritingBtn.addEventListener('click', checkWritingAnswer);
-    revealWritingBtn.addEventListener('click', revealWritingAnswer);
+    checkWritingBtn.addEventListener('click', () => {
+        checkWritingAnswer();
+        writingInput.blur();
+    });
+    revealWritingBtn.addEventListener('click', () => {
+        revealWritingAnswer();
+        writingInput.blur();
+    });
     writingInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             checkWritingAnswer();
+            writingInput.blur();
         }
     });
 
-    checkListeningFillBtn.addEventListener('click', checkListeningFillAnswer);
-    revealListeningFillBtn.addEventListener('click', revealListeningFillAnswer);
+    checkListeningFillBtn.addEventListener('click', () => {
+        checkListeningFillAnswer();
+        listeningFillInput.blur();
+    });
+    revealListeningFillBtn.addEventListener('click', () => {
+        revealListeningFillAnswer();
+        listeningFillInput.blur();
+    });
     listeningFillInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             checkListeningFillAnswer();
+            listeningFillInput.blur();
         }
     });
 
@@ -548,12 +562,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         updateScore();
+        writingInput.blur();
     }
 
     function revealWritingAnswer() {
         const q = activeQuestions[currentQuestionIndex];
         writingFeedback.className = 'writing-feedback success';
         writingFeedback.innerHTML = `💡 Đáp án mẫu viết tay mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+        writingInput.blur();
     }
 
     function checkListeningFillAnswer() {
@@ -586,6 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         updateScore();
+        listeningFillInput.blur();
     }
 
     function revealListeningFillAnswer() {
