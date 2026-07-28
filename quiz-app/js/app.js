@@ -120,6 +120,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !questionGridModal.classList.contains('hidden')) {
             closeQuestionGridModal();
+            return;
+        }
+
+        // Arrow navigation only when inside quiz screen
+        if (!quizScreen.classList.contains('active')) return;
+
+        // Ignore if grid modal is open
+        if (!questionGridModal.classList.contains('hidden')) return;
+
+        // Ignore if user is currently typing inside an input or textarea
+        const activeTagName = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        if (activeTagName === 'input' || activeTagName === 'textarea') return;
+
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            showNextQuestion();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            showPrevQuestion();
         }
     });
 
