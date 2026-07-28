@@ -58,6 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkWritingBtn = document.getElementById('check-writing-btn');
     const revealWritingBtn = document.getElementById('reveal-writing-btn');
     const writingFeedback = document.getElementById('writing-feedback');
+
+    // Listening Fill Elements
+    const listeningFillContainer = document.getElementById('listening-fill-container');
+    const listeningFillInput = document.getElementById('listening-fill-input');
+    const checkListeningFillBtn = document.getElementById('check-listening-fill-btn');
+    const revealListeningFillBtn = document.getElementById('reveal-listening-fill-btn');
+    const listeningFillFeedback = document.getElementById('listening-fill-feedback');
     
     const finalScoreDisplay = document.getElementById('final-score');
     const finalTotalDisplay = document.getElementById('final-total');
@@ -121,6 +128,14 @@ document.addEventListener('DOMContentLoaded', () => {
     writingInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             checkWritingAnswer();
+        }
+    });
+
+    checkListeningFillBtn.addEventListener('click', checkListeningFillAnswer);
+    revealListeningFillBtn.addEventListener('click', revealListeningFillAnswer);
+    listeningFillInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            checkListeningFillAnswer();
         }
     });
 
@@ -247,19 +262,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (q.passage) {
             readingContainer.classList.remove('hidden');
             const titleHtml = q.textTitle ? `<div class="reading-title">${q.textTitle}</div>` : '';
-            const passageContent = formatClozePassage(q);
+            const passageContent = q.part === 'LISTENING-FILL' ? formatListeningFillPassage(q) : formatClozePassage(q);
             readingContainer.innerHTML = `${titleHtml}<div class="reading-passage">${passageContent}</div>`;
         } else {
             readingContainer.classList.add('hidden');
             readingContainer.innerHTML = '';
         }
 
-        // Check question type: Multiple Choice vs Writing
+        // Check question type: Multiple Choice vs Writing vs Listening Fill
         if (q.part === 'WRITING') {
             // Render Writing question UI
             signContainer.classList.add('hidden');
             optionsContainer.classList.add('hidden');
             writingContainer.classList.remove('hidden');
+            listeningFillContainer.classList.add('hidden');
 
             questionText.innerHTML = `Câu ${q.id}: Viết lại câu giữ nguyên nghĩa với từ gợi ý.`;
             originalSentenceText.textContent = q.original;
@@ -280,9 +296,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     writingFeedback.innerHTML = `✗ Đáp án mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
                 }
             }
+        } else if (q.part === 'LISTENING-FILL') {
+            // Render Listening Fill-in-the-blank UI
+            signContainer.classList.add('hidden');
+            optionsContainer.classList.add('hidden');
+            writingContainer.classList.add('hidden');
+            listeningFillContainer.classList.remove('hidden');
+
+            // Layout: Reading passage -> Question text -> Listening Fill input (BELOW)
+            questionContainer.appendChild(readingContainer);
+            questionContainer.appendChild(questionText);
+            questionContainer.appendChild(listeningFillContainer);
+
+            questionText.innerHTML = `Câu ${q.id}: ${q.question}`;
+
+            listeningFillInput.value = userAnswers[index] ? (userAnswers[index].typed || '') : '';
+            listeningFillFeedback.className = 'writing-feedback hidden';
+            listeningFillFeedback.innerHTML = '';
+
+            if (userAnswers[index]) {
+                if (userAnswers[index].isCorrect) {
+                    listeningFillFeedback.className = 'writing-feedback success';
+                    listeningFillFeedback.innerHTML = `✓ Chính xác! Đáp án: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+                } else {
+                    listeningFillFeedback.className = 'writing-feedback error';
+                    listeningFillFeedback.innerHTML = `✗ Chưa đúng. Đáp án: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+                }
+            }
         } else {
             // Render Multiple Choice question UI
             writingContainer.classList.add('hidden');
+            listeningFillContainer.classList.add('hidden');
             optionsContainer.classList.remove('hidden');
 
             // Strictly position options:
@@ -403,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (userAnswers[i] !== null) {
-                if (q.part === 'WRITING') {
+                if (q.part === 'WRITING' || q.part === 'LISTENING-FILL') {
                     if (userAnswers[i].isCorrect) {
                         btn.classList.add('correct');
                     } else {
@@ -493,6 +537,84 @@ document.addEventListener('DOMContentLoaded', () => {
         writingFeedback.innerHTML = `💡 Đáp án mẫu viết tay mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
     }
 
+    function checkListeningFillAnswer() {
+        const q = activeQuestions[currentQuestionIndex];
+        const userTyped = listeningFillInput.value.trim();
+        if (!userTyped) return;
+
+        const normalizedTyped = normalizeText(userTyped);
+        const validAnswers = q.acceptableAnswers.map(a => normalizeText(a));
+
+        const isCorrect = validAnswers.includes(normalizedTyped);
+        userAnswers[currentQuestionIndex] = {
+            typed: userTyped,
+            isCorrect: isCorrect
+        };
+
+        if (isCorrect) {
+            listeningFillFeedback.className = 'writing-feedback success';
+            listeningFillFeedback.innerHTML = `✓ Chính xác! Đáp án: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+        } else {
+            listeningFillFeedback.className = 'writing-feedback error';
+            listeningFillFeedback.innerHTML = `✗ Chưa đúng. Đáp án: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+        }
+
+        // Refresh passage to highlight the filled-in answer
+        if (q.passage) {
+            const titleHtml = q.textTitle ? `<div class="reading-title">${q.textTitle}</div>` : '';
+            const passageContent = formatListeningFillPassage(q);
+            readingContainer.innerHTML = `${titleHtml}<div class="reading-passage">${passageContent}</div>`;
+        }
+
+        updateScore();
+    }
+
+    function revealListeningFillAnswer() {
+        const q = activeQuestions[currentQuestionIndex];
+        listeningFillFeedback.className = 'writing-feedback success';
+        listeningFillFeedback.innerHTML = `💡 Đáp án: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
+
+        // Also fill passage with the correct answer
+        userAnswers[currentQuestionIndex] = {
+            typed: q.correctAnswer,
+            isCorrect: true
+        };
+        if (q.passage) {
+            const titleHtml = q.textTitle ? `<div class="reading-title">${q.textTitle}</div>` : '';
+            const passageContent = formatListeningFillPassage(q);
+            readingContainer.innerHTML = `${titleHtml}<div class="reading-passage">${passageContent}</div>`;
+        }
+    }
+
+    function formatListeningFillPassage(q) {
+        if (!q.passage) return '';
+        let text = q.passage;
+
+        // Get question number from question text, e.g. "1. Điền từ..." -> 1
+        const qNumMatch = q.question.match(/^(\d+)\./); 
+        const qNum = qNumMatch ? qNumMatch[1] : null;
+
+        // Get all questions from same text
+        const sameTextQs = activeQuestions.filter(aq => aq.textTitle === q.textTitle && aq.part === 'LISTENING-FILL');
+
+        sameTextQs.forEach(tq => {
+            const numMatch = tq.question.match(/^(\d+)\./);
+            const num = numMatch ? numMatch[1] : null;
+            if (!num) return;
+
+            const idx = activeQuestions.indexOf(tq);
+            const ans = userAnswers[idx];
+
+            if (ans && ans.typed) {
+                const cssClass = ans.isCorrect ? 'correct' : 'incorrect';
+                const replacement = `<span class="cloze-highlight ${cssClass}">(${num}) ${ans.typed}</span>`;
+                text = text.replace(`(${num}) _____`, replacement);
+            }
+        });
+
+        return text.replace(/\n/g, '<br>');
+    }
+
     let autoAdvanceTimeout = null;
 
     function selectOption(optionIndex) {
@@ -549,7 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let score = 0;
         userAnswers.forEach((ans, index) => {
             const q = activeQuestions[index];
-            if (q.part === 'WRITING') {
+            if (q.part === 'WRITING' || q.part === 'LISTENING-FILL') {
                 if (ans && ans.isCorrect) score++;
             } else {
                 if (ans === q.correct) score++;

@@ -859,6 +859,43 @@ body {
     text-decoration: underline;
 }
 
+/* Listening Fill-in-the-blank */
+.listening-fill-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.listening-fill-input-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    position: relative;
+}
+
+#listening-fill-input {
+    flex: 1;
+    min-width: 220px;
+    width: 100%;
+    padding: 10px 16px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    color: #f8fafc;
+    font-size: 1.15rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+}
+
+#listening-fill-input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
 /* Quick Select & Question Grid Modal Styles */
 .header-right {
     display: flex;

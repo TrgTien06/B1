@@ -3,84 +3,84 @@ const quizQuestionsListening = [
     // TEXT 1: Listen and fill in the missing words
     // ==========================================
     {
-        id: "L1-Q1", part: "3-LISTENING",
+        id: "L1-Q1", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "1. Điền từ còn thiếu vào chỗ trống (1):",
-        options: ["A. soccer", "B. basketball", "C. tennis", "D. volleyball"],
-        correct: 0 // soccer
+        correctAnswer: "soccer",
+        acceptableAnswers: ["soccer"]
     },
     {
-        id: "L1-Q2", part: "3-LISTENING",
+        id: "L1-Q2", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `1. Being a kid can be lots of fun... I can't stand doing (2) _____ either ... especially cleaning my room.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "2. Điền từ còn thiếu vào chỗ trống (2):",
-        options: ["A. homework", "B. chores", "C. washing", "D. cooking"],
-        correct: 1 // chores
+        correctAnswer: "chores",
+        acceptableAnswers: ["chores"]
     },
     {
-        id: "L1-Q3", part: "3-LISTENING",
+        id: "L1-Q3", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `1. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "3. Điền từ còn thiếu vào chỗ trống (3):",
-        options: ["A. guitar", "B. piano", "C. trumpet", "D. violin"],
-        correct: 2 // trumpet
+        correctAnswer: "trumpet",
+        acceptableAnswers: ["trumpet"]
     },
     {
-        id: "L1-Q4", part: "3-LISTENING",
+        id: "L1-Q4", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday...`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "4. Điền từ còn thiếu vào chỗ trống (4):",
-        options: ["A. camp", "B. vacation", "C. holiday", "D. trip"],
-        correct: 1 // vacation
+        correctAnswer: "vacation",
+        acceptableAnswers: ["vacation"]
     },
     {
-        id: "L1-Q5", part: "3-LISTENING",
+        id: "L1-Q5", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `2. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "5. Điền từ còn thiếu vào chỗ trống (5):",
-        options: ["A. bear", "B. like", "C. stand", "D. hate"],
-        correct: 2 // stand
+        correctAnswer: "stand",
+        acceptableAnswers: ["stand"]
     },
     {
-        id: "L1-Q6", part: "3-LISTENING",
+        id: "L1-Q6", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `2. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "6. Điền từ còn thiếu vào chỗ trống (6):",
-        options: ["A. bills", "B. taxes", "C. rent", "D. fees"],
-        correct: 1 // taxes
+        correctAnswer: "taxes",
+        acceptableAnswers: ["taxes"]
     },
     {
-        id: "L1-Q7", part: "3-LISTENING",
+        id: "L1-Q7", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `3. I don't like having to go to bed so early ... at (7) _____ .`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "7. Điền từ/thời gian còn thiếu vào chỗ trống (7):",
-        options: ["A. 8:00", "B. 9:30", "C. 7:30", "D. 10:00"],
-        correct: 2 // 7:30
+        correctAnswer: "7:30",
+        acceptableAnswers: ["7:30", "7.30", "730"]
     },
     {
-        id: "L1-Q8", part: "3-LISTENING",
+        id: "L1-Q8", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `3. That's probably the (8) _____ thing about being a kid.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "8. Điền từ còn thiếu vào chỗ trống (8):",
-        options: ["A. hardest", "B. worst", "C. saddest", "D. main"],
-        correct: 1 // worst
+        correctAnswer: "worst",
+        acceptableAnswers: ["worst"]
     },
     {
-        id: "L1-Q9", part: "3-LISTENING",
+        id: "L1-Q9", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `3. I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "9. Điền từ còn thiếu vào chỗ trống (9):",
-        options: ["A. food", "B. clothes", "C. allowance", "D. toys"],
-        correct: 2 // allowance
+        correctAnswer: "allowance",
+        acceptableAnswers: ["allowance"]
     },
     {
-        id: "L1-Q10", part: "3-LISTENING",
+        id: "L1-Q10", part: "LISTENING-FILL",
         textTitle: "TEXT 1: Being a kid vs Being an adult",
-        passage: `3. And, I get to see my friends all the time at school ... we have (10) _____ so we can play.`,
+        passage: `1. Being a kid can be lots of fun. You play a lot - you have a lot of games that Mom and Dad don't know how to play. I love playing (1) _____ ... I get a lot of time to play soccer as a kid. Adults don't have as much time to play - my dad works so he doesn't get to play soccer very much. One bad thing about a kid is school ... I don't really like going to school. I can't stand doing (2) _____ either ... especially cleaning my room. Oh, and, my brother has a new (3) _____ ... that's really annoying because he isn't very good at playing it!\n\n2. Some good things about being a kid are: summer (4) _____ , playing sports, and getting lots of presents on my birthday - adults don't get as many presents. I like playing with my friends every weekend, too. Bad things about being a kid are: some of the chores I have to do - I don't mind doing some of them, but there are some I can't (5) _____ , like doing dishes. Sometimes I can't watch TV when my Dad wants to watch a program that I can't watch ... I don't like that, and, I don't like doing homework. But I am happy I don't have to pay (6) _____ ! That's one bad thing about being an adult.\n\n3. I don't like having to go to bed so early ... at (7) _____ . I always have to finish all the food on my plate, even if I don't like it ... yuck. One thing I really don't like ... I don't like older people telling me what to do. That's probably the (8) _____ thing about being a kid. There are a lot of good things though ... I don't have to work and my parents give me money for (9) _____ ... when I am an adult, I'll have to pay for everything. And, I get to see my friends all the time at school ... we have (10) _____ so we can play. You don't have (10) when you're an adult!`,
         question: "10. Điền từ còn thiếu vào chỗ trống (10):",
-        options: ["A. recess", "B. break", "C. lunch", "D. holidays"],
-        correct: 0 // recess
+        correctAnswer: "recess",
+        acceptableAnswers: ["recess"]
     },
 
     // ==========================================
@@ -307,168 +307,168 @@ const quizQuestionsListening = [
     // TEXT 28: Nisa Isaacs & Victor Lopez
     // ==========================================
     {
-        id: "L28-Q1", part: "3-LISTENING",
+        id: "L28-Q1", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."`,
-        question: "1. Chọn từ thích hợp điền vào chỗ trống (1):",
-        options: ["A. apartment", "B. shantytown", "C. suburb", "D. village"],
-        correct: 1 // shantytown
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "1. Điền từ còn thiếu vào chỗ trống (1):",
+        correctAnswer: "shantytown",
+        acceptableAnswers: ["shantytown", "shanty town"]
     },
     {
-        id: "L28-Q2", part: "3-LISTENING",
+        id: "L28-Q2", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Nisa Isaacs: "My parents collect old newspaper and (2) _____ to sell."`,
-        question: "2. Chọn từ thích hợp điền vào chỗ trống (2):",
-        options: ["A. plastic", "B. junk", "C. metal", "D. bottles"],
-        correct: 1 // junk
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "2. Điền từ còn thiếu vào chỗ trống (2):",
+        correctAnswer: "junk",
+        acceptableAnswers: ["junk"]
     },
     {
-        id: "L28-Q3", part: "3-LISTENING",
+        id: "L28-Q3", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Nisa Isaacs: "They don't make much money, so we're (3) _____ ."`,
-        question: "3. Chọn từ thích hợp điền vào chỗ trống (3):",
-        options: ["A. poor", "B. rich", "C. happy", "D. sad"],
-        correct: 0 // poor
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "3. Điền từ còn thiếu vào chỗ trống (3):",
+        correctAnswer: "poor",
+        acceptableAnswers: ["poor"]
     },
     {
-        id: "L28-Q4", part: "3-LISTENING",
+        id: "L28-Q4", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Nisa Isaacs: "But that isn't my main (4) _____ . I really want to go to college."`,
-        question: "4. Chọn từ thích hợp điền vào chỗ trống (4):",
-        options: ["A. goal", "B. dream", "C. ambition", "D. plan"],
-        correct: 2 // ambition
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "4. Điền từ còn thiếu vào chỗ trống (4):",
+        correctAnswer: "ambition",
+        acceptableAnswers: ["ambition"]
     },
     {
-        id: "L28-Q5", part: "3-LISTENING",
+        id: "L28-Q5", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Nisa Isaacs: "I'm hoping to be an (5) _____ , then I can build my parents a proper house."`,
-        question: "5. Chọn từ thích hợp điền vào chỗ trống (5):",
-        options: ["A. engineer", "B. architect", "C. builder", "D. designer"],
-        correct: 1 // architect
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "5. Điền từ còn thiếu vào chỗ trống (5):",
+        correctAnswer: "architect",
+        acceptableAnswers: ["architect"]
     },
     {
-        id: "L28-Q6", part: "3-LISTENING",
+        id: "L28-Q6", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Victor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ ."`,
-        question: "6. Chọn từ thích hợp điền vào chỗ trống (6):",
-        options: ["A. degree", "B. diploma", "C. certificate", "D. test"],
-        correct: 1 // diploma
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "6. Điền từ còn thiếu vào chỗ trống (6):",
+        correctAnswer: "diploma",
+        acceptableAnswers: ["diploma"]
     },
     {
-        id: "L28-Q7", part: "3-LISTENING",
+        id: "L28-Q7", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Victor Lopez: "I'm studying for my high school diploma, but I'm not sure what I want to study (7) _____ ."`,
-        question: "7. Chọn từ thích hợp điền vào chỗ trống (7):",
-        options: ["A. afterwards", "B. before", "C. now", "D. soon"],
-        correct: 0 // afterwards
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "7. Điền từ còn thiếu vào chỗ trống (7):",
+        correctAnswer: "afterwards",
+        acceptableAnswers: ["afterwards"]
     },
     {
-        id: "L28-Q8", part: "3-LISTENING",
+        id: "L28-Q8", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Victor Lopez: "I also enjoy Spanish language and (8) _____ , so I might study that in school."`,
-        question: "8. Chọn từ thích hợp điền vào chỗ trống (8):",
-        options: ["A. history", "B. literature", "C. culture", "D. art"],
-        correct: 1 // literature
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "8. Điền từ còn thiếu vào chỗ trống (8):",
+        correctAnswer: "literature",
+        acceptableAnswers: ["literature"]
     },
     {
-        id: "L28-Q9", part: "3-LISTENING",
+        id: "L28-Q9", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Victor Lopez: "I'll have to get good test (9) _____ to do that."`,
-        question: "9. Chọn từ thích hợp điền vào chỗ trống (9):",
-        options: ["A. marks", "B. grades", "C. scores", "D. results"],
-        correct: 2 // scores
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "9. Điền từ còn thiếu vào chỗ trống (9):",
+        correctAnswer: "scores",
+        acceptableAnswers: ["scores"]
     },
     {
-        id: "L28-Q10", part: "3-LISTENING",
+        id: "L28-Q10", part: "LISTENING-FILL",
         textTitle: "TEXT 28: Nisa Isaacs & Victor Lopez",
-        passage: `Victor Lopez: "I'd also like to try living in (10) _____ country."`,
-        question: "10. Chọn từ thích hợp điền vào chỗ trống (10):",
-        options: ["A. another", "B. foreign", "C. new", "D. big"],
-        correct: 0 // another
+        passage: `Nisa Isaacs: "I live with my parents in a (1) _____ outside the city. My parents collect old newspaper and (2) _____ to sell. They don't make much money, so we're (3) _____ . But I'm going to change all that. I love school. I'm studying very hard, because I'm taking my high school exams next year. Then I'm going to get a job in an office in town. But that isn't my main (4) _____ . I really want to go to college. So, I'm going to work for a while to save some money. I'm hoping to be an (5) _____ , then I can build my parents a proper house."\n\nVictor Lopez: "I'm studying for my high school (6) _____ , but I'm not sure what I want to study (7) _____ . I enjoy math and science, but I also enjoy Spanish language and (8) _____ , so I might study that in school. I'll have to get good test (9) _____ to do that. I'd also like to try living in (10) _____ country."`,
+        question: "10. Điền từ còn thiếu vào chỗ trống (10):",
+        correctAnswer: "another",
+        acceptableAnswers: ["another"]
     },
 
     // ==========================================
     // TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)
     // ==========================================
     {
-        id: "L29-Q1", part: "3-LISTENING",
+        id: "L29-Q1", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia."`,
-        question: "1. Chọn từ thích hợp điền vào chỗ trống (1):",
-        options: ["A. off", "B. out", "C. down", "D. away"],
-        correct: 0 // off
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "1. Điền từ còn thiếu vào chỗ trống (1):",
+        correctAnswer: "off",
+        acceptableAnswers: ["off"]
     },
     {
-        id: "L29-Q2", part: "3-LISTENING",
+        id: "L29-Q2", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Andy: "Actually, I've always dreamed of (2) _____ to Australia. So, I might try that!"`,
-        question: "2. Chọn từ thích hợp điền vào chỗ trống (2):",
-        options: ["A. going", "B. moving", "C. travelling", "D. flying"],
-        correct: 1 // moving
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "2. Điền từ còn thiếu vào chỗ trống (2):",
+        correctAnswer: "moving",
+        acceptableAnswers: ["moving"]
     },
     {
-        id: "L29-Q3", part: "3-LISTENING",
+        id: "L29-Q3", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Andy: "Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company?"`,
-        question: "3. Chọn từ thích hợp điền vào chỗ trống (3):",
-        options: ["A. severance", "B. bonus", "C. salary", "D. savings"],
-        correct: 0 // severance
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "3. Điền từ còn thiếu vào chỗ trống (3):",
+        correctAnswer: "severance",
+        acceptableAnswers: ["severance"]
     },
     {
-        id: "L29-Q4", part: "3-LISTENING",
+        id: "L29-Q4", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Andy: "What if I started a computer (4) _____ company? People are always having problems with their computers."`,
-        question: "4. Chọn từ thích hợp điền vào chỗ trống (4):",
-        options: ["A. repair", "B. software", "C. design", "D. sales"],
-        correct: 0 // repair
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "4. Điền từ còn thiếu vào chỗ trống (4):",
+        correctAnswer: "repair",
+        acceptableAnswers: ["repair"]
     },
     {
-        id: "L29-Q5", part: "3-LISTENING",
+        id: "L29-Q5", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Lucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away."`,
-        question: "5. Chọn từ thích hợp điền vào chỗ trống (5):",
-        options: ["A. terrible", "B. unexpected", "C. sudden", "D. strange"],
-        correct: 0 // terrible
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "5. Điền từ còn thiếu vào chỗ trống (5):",
+        correctAnswer: "terrible",
+        acceptableAnswers: ["terrible"]
     },
     {
-        id: "L29-Q6", part: "3-LISTENING",
+        id: "L29-Q6", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Lucy: "I want us to enjoy (6) _____ while we're young. I want to go away and travel."`,
-        question: "6. Chọn từ thích hợp điền vào chỗ trống (6):",
-        options: ["A. ourselves", "B. life", "C. youth", "D. time"],
-        correct: 0 // ourselves
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "6. Điền từ còn thiếu vào chỗ trống (6):",
+        correctAnswer: "ourselves",
+        acceptableAnswers: ["ourselves"]
     },
     {
-        id: "L29-Q7", part: "3-LISTENING",
+        id: "L29-Q7", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Lucy: "I'd like to learn how to ride a horse and how to (7) _____ dive."`,
-        question: "7. Chọn từ thích hợp điền vào chỗ trống (7):",
-        options: ["A. scuba dive", "B. sky", "C. deep", "D. free"],
-        correct: 0 // scuba dive
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "7. Điền từ còn thiếu vào chỗ trống (7):",
+        correctAnswer: "scuba",
+        acceptableAnswers: ["scuba", "scuba dive"]
     },
     {
-        id: "L29-Q8", part: "3-LISTENING",
+        id: "L29-Q8", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Maureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him."`,
-        question: "8. Chọn từ thích hợp điền vào chỗ trống (8):",
-        options: ["A. think", "B. imagine", "C. consider", "D. feel"],
-        correct: 1 // imagine
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "8. Điền từ còn thiếu vào chỗ trống (8):",
+        correctAnswer: "imagine",
+        acceptableAnswers: ["imagine"]
     },
     {
-        id: "L29-Q9", part: "3-LISTENING",
+        id: "L29-Q9", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Maureen: "But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68!"`,
-        question: "9. Chọn từ thích hợp điền vào chỗ trống (9):",
-        options: ["A. lonely", "B. independent", "C. happy", "D. old"],
-        correct: 1 // independent
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "9. Điền từ còn thiếu vào chỗ trống (9):",
+        correctAnswer: "independent",
+        acceptableAnswers: ["independent"]
     },
     {
-        id: "L29-Q10", part: "3-LISTENING",
+        id: "L29-Q10", part: "LISTENING-FILL",
         textTitle: "TEXT 29: AT A CROSSROADS IN LIFE (Andy, Lucy & Maureen)",
-        passage: `Maureen: "I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
-        question: "10. Chọn từ thích hợp điền vào chỗ trống (10):",
-        options: ["A. lots", "B. plenty", "C. many", "D. number"],
-        correct: 1 // plenty
+        passage: `Andy: "I just got some bad news about my job. I'm going to be laid (1) _____ in three months. It's such a shock! I've worked for the same computer company for twelve years. I need to think what to do next. Actually, I've always dreamed of (2) _____ to Australia. So, I might try that! Another thing I might do is start my own business, using my (3) _____ pay. What if I started a computer (4) _____ company? People are always having problems with their computers."\n\nLucy: "I'm so surprised! My boyfriend just asked me to marry him! It was (5) _____ because I couldn't give him an answer right away. I want us to enjoy (6) _____ while we're young. I want to go away and travel. I'd like to learn how to ride a horse and how to (7) _____ dive."\n\nMaureen: "Well, my husband died three months ago... we were married for 41 years, and I can't (8) _____ life without him. My son and daughter want me to live with them. But if I lived with them, I wouldn't feel (9) _____ anymore. And I'm still young - I'm only 68! I'm healthy with (10) _____ of friends. There's lots I can still do with my life, I'm sure."`,
+        question: "10. Điền từ còn thiếu vào chỗ trống (10):",
+        correctAnswer: "plenty",
+        acceptableAnswers: ["plenty"]
     },
 
     // ==========================================
