@@ -27,7 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const reviewBtn = document.getElementById('review-btn');
     
     const partCards = document.querySelectorAll('.part-card');
+    const questionContainer = document.querySelector('.question-container');
     const activePartBadge = document.getElementById('active-part-badge');
+    const readingContainer = document.getElementById('reading-container');
     const signContainer = document.getElementById('sign-container');
     const optionsContainer = document.getElementById('options-container');
     const writingContainer = document.getElementById('writing-container');
@@ -132,8 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const pA = typeof quizQuestionsPartA !== 'undefined' ? quizQuestionsPartA : [];
             const pB = typeof quizQuestionsPartB !== 'undefined' ? quizQuestionsPartB : [];
             return [...pA, ...pB];
+        } else if (part === '2-READING') {
+            return typeof quizQuestionsReading !== 'undefined' ? quizQuestionsReading : quizQuestions.filter(q => q.part === '2-READING');
+        } else if (part === '2-CLOZE') {
+            return typeof quizQuestionsCloze !== 'undefined' ? quizQuestionsCloze : quizQuestions.filter(q => q.part === '2-CLOZE');
         } else if (part === '2-WRITING') {
             return typeof quizQuestionsWriting !== 'undefined' ? quizQuestionsWriting : quizQuestions.filter(q => q.part === 'WRITING');
+        } else if (part === '3-LISTENING') {
+            return typeof quizQuestionsListening !== 'undefined' ? quizQuestionsListening : quizQuestions.filter(q => q.part === '3-LISTENING');
         } else {
             return quizQuestions;
         }
@@ -160,8 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
             activePartBadge.textContent = 'Phần 1-B. Signs';
         } else if (selectedPart === '1-ALL') {
             activePartBadge.textContent = 'Toàn bộ Phần 1';
+        } else if (selectedPart === '2-READING') {
+            activePartBadge.textContent = 'Phần 2-A. Reading';
+        } else if (selectedPart === '2-CLOZE') {
+            activePartBadge.textContent = 'Phần 2-B. Cloze Text';
         } else if (selectedPart === '2-WRITING') {
-            activePartBadge.textContent = 'Phần 2. Writing';
+            activePartBadge.textContent = 'Phần 2-C. Writing';
+        } else if (selectedPart === '3-LISTENING') {
+            activePartBadge.textContent = 'Phần 3. Listening';
         } else {
             activePartBadge.textContent = 'Tất cả phần';
         }
@@ -181,7 +195,45 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function formatClozePassage(q) {
+        if (!q || !q.passage) return '';
+        if (q.part !== '2-CLOZE' && !q.passage.includes('_____')) return q.passage;
+
+        // Find all questions belonging to this same Cloze passage
+        const passageQuestions = activeQuestions.filter(item => 
+            (q.textTitle && item.textTitle === q.textTitle) || item.passage === q.passage
+        );
+        
+        let formattedText = q.passage;
+
+        passageQuestions.forEach(pQ => {
+            const pQIndex = activeQuestions.indexOf(pQ);
+            const ansIndex = userAnswers[pQIndex];
+            
+            // Extract blank number from pQ.question, e.g. "1. Chọn từ phù hợp cho chỗ trống (1):" or "(1)"
+            const match = pQ.question.match(/\((\d+)\)/);
+            if (!match) return;
+            const blankNum = match[1];
+
+            const blankPattern = new RegExp(`\\(${blankNum}\\)\\s*_____`, 'g');
+
+            if (ansIndex !== null && ansIndex !== undefined) {
+                const userWord = pQ.options[ansIndex] ? pQ.options[ansIndex].replace(/^[A-D]\.\s*/, '').trim() : '';
+                const correctWord = pQ.options[pQ.correct] ? pQ.options[pQ.correct].replace(/^[A-D]\.\s*/, '').trim() : '';
+
+                if (ansIndex === pQ.correct) {
+                    formattedText = formattedText.replace(blankPattern, `(${blankNum}) <span class="cloze-highlight correct">${correctWord}</span>`);
+                } else {
+                    formattedText = formattedText.replace(blankPattern, `(${blankNum}) <span class="cloze-highlight incorrect">${userWord}</span> <span class="cloze-highlight correct">(${correctWord})</span>`);
+                }
+            }
+        });
+
+        return formattedText;
+    }
+
     function loadQuestion(index) {
+        if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
         currentQuestionIndex = index;
         const q = activeQuestions[index];
         
@@ -190,6 +242,17 @@ document.addEventListener('DOMContentLoaded', () => {
         quickQSelect.value = index;
         updateProgressBar();
         updateScore();
+
+        // Check Reading / Cloze passage
+        if (q.passage) {
+            readingContainer.classList.remove('hidden');
+            const titleHtml = q.textTitle ? `<div class="reading-title">${q.textTitle}</div>` : '';
+            const passageContent = formatClozePassage(q);
+            readingContainer.innerHTML = `${titleHtml}<div class="reading-passage">${passageContent}</div>`;
+        } else {
+            readingContainer.classList.add('hidden');
+            readingContainer.innerHTML = '';
+        }
 
         // Check question type: Multiple Choice vs Writing
         if (q.part === 'WRITING') {
@@ -222,8 +285,15 @@ document.addEventListener('DOMContentLoaded', () => {
             writingContainer.classList.add('hidden');
             optionsContainer.classList.remove('hidden');
 
-            // Handle Sign image & fallback text sign display
-            if (q.image || q.sign) {
+            // Strictly position options:
+            // ONLY Part 1-B (Signs) has options ABOVE the sign image.
+            // ALL other parts have options BELOW the question text and reading passage.
+            if (q.part === '1-B' && (q.image || q.sign)) {
+                questionContainer.appendChild(readingContainer);
+                questionContainer.appendChild(questionText);
+                questionContainer.appendChild(optionsContainer);
+                questionContainer.appendChild(signContainer);
+
                 signContainer.classList.remove('hidden');
                 let contentHtml = '';
                 
@@ -243,6 +313,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 signContainer.innerHTML = contentHtml;
             } else {
+                // Layout for ALL OTHER PARTS: Reading passage -> Question text -> Options (BELOW question)
+                questionContainer.appendChild(readingContainer);
+                questionContainer.appendChild(signContainer);
+                questionContainer.appendChild(questionText);
+                questionContainer.appendChild(optionsContainer);
+                questionContainer.appendChild(writingContainer);
+
                 signContainer.classList.add('hidden');
                 signContainer.innerHTML = '';
             }
@@ -416,6 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
         writingFeedback.innerHTML = `💡 Đáp án mẫu viết tay mực xanh: <span class="correct-answer-highlight">${q.correctAnswer}</span>`;
     }
 
+    let autoAdvanceTimeout = null;
+
     function selectOption(optionIndex) {
         if (isReviewMode) return;
         if (userAnswers[currentQuestionIndex] !== null) return;
@@ -434,10 +513,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         updateScore();
+
+        // Immediately refresh passage highlights for Cloze questions
+        if (q.passage) {
+            const titleHtml = q.textTitle ? `<div class="reading-title">${q.textTitle}</div>` : '';
+            const passageContent = formatClozePassage(q);
+            readingContainer.innerHTML = `${titleHtml}<div class="reading-passage">${passageContent}</div>`;
+        }
         
-        // Auto-advance after small delay if not the last question
+        // Fast auto-advance (350ms) if not the last question
         if (currentQuestionIndex < activeQuestions.length - 1) {
-            setTimeout(showNextQuestion, 1500);
+            if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+            autoAdvanceTimeout = setTimeout(showNextQuestion, 350);
         } else {
             submitBtn.classList.remove('hidden');
             nextBtn.classList.add('hidden');
@@ -445,12 +532,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function showPrevQuestion() {
+        if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
         if (currentQuestionIndex > 0) {
             loadQuestion(currentQuestionIndex - 1);
         }
     }
 
     function showNextQuestion() {
+        if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
         if (currentQuestionIndex < activeQuestions.length - 1) {
             loadQuestion(currentQuestionIndex + 1);
         }
